@@ -1,5 +1,6 @@
 import SEO from "@/Components/SEO";
 import Hero from "@/Components/Hero";
+import TechTicker from "@/Components/TechTicker";
 import Features from "@/Components/Features";
 import Gallery from "@/Components/Gallery";
 import About from "@/Components/About";
@@ -26,11 +27,12 @@ export default function Home() {
         ]}
       />
       <Hero />
+      <TechTicker />
       <Features />
       <About />
-      <ThreeStepsSection />
       <Gallery />
       <Experience />
+      <ThreeStepsSection />
       <CTA />
       <Contact />
     </>

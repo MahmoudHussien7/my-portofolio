@@ -1,12 +1,22 @@
 import { Html, Head, Main, NextScript } from "next/document";
 import { SITE_NAME, SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
 
+const themeInitScript = `
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var theme = saved === "light" || saved === "dark" ? saved : "dark";
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  } catch (e) {}
+})();
+`;
+
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <Head>
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#6366f1" />
+        <meta name="theme-color" content="#070708" />
         <meta name="author" content={SITE_NAME} />
         <meta name="application-name" content={SITE_NAME} />
         <meta
@@ -20,16 +30,10 @@ export default function Document() {
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta property="og:site_name" content={SITE_NAME} />
-        <meta property="og:image" content={absoluteUrl("/mahmoud1.png")} />
+        <meta property="og:image" content={absoluteUrl("/mahmoud-profile.jpg")} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </Head>
       <body className="antialiased bg-background text-foreground">
         <Main />

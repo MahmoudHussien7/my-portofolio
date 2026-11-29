@@ -16,18 +16,17 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-hover shadow-md hover:shadow-glow",
-  secondary:
-    "bg-secondary text-white hover:opacity-90 shadow-md",
+    "bg-primary text-primary-foreground hover:bg-primary-hover shadow-sm",
+  secondary: "bg-surface-elevated text-foreground hover:bg-border",
   outline:
-    "border-2 border-primary text-primary hover:bg-primary hover:text-white",
+    "border border-border bg-surface text-foreground hover:border-primary hover:text-primary",
   ghost: "text-foreground hover:bg-surface-elevated",
 };
 
 const sizes: Record<ButtonSize, string> = {
   sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-lg",
+  md: "px-5 py-2.5 text-sm md:text-base",
+  lg: "px-7 py-3.5 text-base",
 };
 
 export function Button({
@@ -39,7 +38,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none",
     variants[variant],
     sizes[size],
     className
@@ -47,7 +46,7 @@ export function Button({
 
   if (href) {
     return (
-      <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
         <Link href={href} className={classes}>
           {children}
         </Link>
@@ -57,7 +56,7 @@ export function Button({
 
   return (
     <motion.button
-      whileHover={{ scale: 1.03 }}
+      whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className={classes}
       {...props}

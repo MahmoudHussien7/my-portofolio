@@ -16,13 +16,11 @@ const Step: React.FC<StepProps> = ({ number, title, description, index }) => {
     <FadeIn delay={index * 0.15} direction="up">
       <motion.div
         whileHover={{ y: -4 }}
-        className="flex flex-col h-full p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/25 transition-colors"
+        className="flex flex-col h-full rounded-2xl border border-border bg-surface p-6"
       >
-        <span className="text-7xl md:text-8xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-primary to-secondary leading-none mb-4 opacity-80">
-          {number}
-        </span>
-        <h3 className="text-2xl font-semibold text-white mb-3">{title}</h3>
-        <p className="text-white/75 leading-relaxed">{description}</p>
+        <span className="font-mono text-xs text-primary mb-6">{number}</span>
+        <h3 className="text-2xl text-foreground mb-3">{title}</h3>
+        <p className="text-muted leading-relaxed">{description}</p>
       </motion.div>
     </FadeIn>
   );
@@ -40,7 +38,7 @@ const ThreeStepsSection: React.FC = () => {
       number: "02",
       title: "Development",
       description:
-        "Turning designs into functional, responsive applications with clean architecture, reusable components, and modern frameworks like React and Next.js.",
+        "Building end-to-end — React and Next.js on the client, Node.js and Express APIs on the server, with PostgreSQL or MongoDB where the data lives.",
     },
     {
       number: "03",
@@ -51,28 +49,19 @@ const ThreeStepsSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-24 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#0f766e]" />
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-primary blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-secondary blur-3xl" />
-      </div>
-
-      <div className="relative max-w-6xl mx-auto">
-        <SectionHeader
-          label="My Process"
-          title="Three Steps to Success"
-          description="A proven workflow from concept to launch — design, build, and ship with confidence."
-          align="left"
-          variant="light"
-        />
+    <section className="section-container">
+      <SectionHeader
+        label="How I work"
+        title="Brief, build, ship."
+        description="I design the interface and the API together, then launch something the team can keep measuring."
+        align="left"
+      />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {steps.map((step, index) => (
             <Step key={step.number} {...step} index={index} />
           ))}
         </div>
-      </div>
     </section>
   );
 };

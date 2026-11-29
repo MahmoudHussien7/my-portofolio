@@ -15,50 +15,40 @@ export function SectionHeader({
   label,
   title,
   description,
-  align = "center",
+  align = "left",
   variant = "default",
 }: SectionHeaderProps) {
-  const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
   const isLight = variant === "light";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5 }}
-      className={cn("max-w-3xl mb-16", alignClass)}
+      transition={{ duration: 0.45 }}
+      className={cn(
+        "mb-10 border-b border-border pb-5",
+        align === "center" && "text-center",
+        isLight && "border-white/15"
+      )}
     >
       {label && (
-        <span
-          className={cn(
-            "inline-block text-sm font-semibold uppercase tracking-widest mb-3",
-            isLight ? "text-secondary" : "text-secondary"
-          )}
-        >
-          {label}
-        </span>
+        <p className={cn("kicker mb-2", isLight && "text-white/80")}>{label}</p>
       )}
       <h2
         className={cn(
-          "text-3xl md:text-5xl font-bold leading-tight",
+          "text-3xl md:text-4xl font-bold tracking-tight",
           isLight ? "text-white" : "text-foreground"
         )}
       >
         {title}
       </h2>
-      <div
-        className={cn(
-          "w-20 h-1 rounded-full mt-4 mb-4",
-          align === "center" ? "mx-auto" : "",
-          "bg-gradient-to-r from-primary via-accent to-secondary"
-        )}
-      />
       {description && (
         <p
           className={cn(
-            "text-lg leading-relaxed",
-            isLight ? "text-white/75" : "text-muted"
+            "mt-3 max-w-2xl text-base md:text-lg leading-relaxed",
+            isLight ? "text-white/80" : "text-muted",
+            align === "center" && "mx-auto"
           )}
         >
           {description}

@@ -15,38 +15,43 @@ const Gallery: React.FC = () => {
   return (
     <section className="section-container">
       <SectionHeader
-        label="Portfolio"
+        label="Selected Work"
         title="Featured Projects"
-        description="A selection of work showcasing modern front-end development and thoughtful UX."
+        description="Production platforms and full-stack web applications built for speed, clarity, and scale."
       />
 
-      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {featured.map((project) => (
           <StaggerItem key={project.id}>
-            <Link href={`/projects/${project.id}`} className="block group">
+            <Link href={`/projects/${project.id}`} className="block group h-full">
               <motion.article
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="relative rounded-2xl overflow-hidden border border-border bg-surface shadow-card"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.2 }}
+                className="flex flex-col h-full overflow-hidden rounded-2xl border border-border bg-surface hover:border-primary/60 transition-colors"
               >
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-52 overflow-hidden border-b border-border bg-surface-elevated">
                   <Image
                     src={project.image}
                     alt={project.title}
-                    width={400}
-                    height={250}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    width={480}
+                    height={300}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                  <div className="absolute top-4 right-4 p-2 rounded-full bg-white/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ArrowUpRight size={18} className="text-white" />
+                  <div className="absolute top-3 right-3 p-2 rounded-full bg-black/65 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ArrowUpRight size={16} />
                   </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted line-clamp-2">
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <ArrowUpRight
+                      size={17}
+                      className="text-muted group-hover:text-primary transition-colors shrink-0"
+                    />
+                  </div>
+                  <p className="mt-2.5 text-sm md:text-base text-muted leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
                 </div>
@@ -56,16 +61,11 @@ const Gallery: React.FC = () => {
         ))}
       </StaggerContainer>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="flex justify-center mt-12"
-      >
-        <Button href="/projects" variant="outline" size="lg">
-          View All Projects
+      <div className="mt-10">
+        <Button href="/projects" variant="outline" size="md">
+          View All Projects <ArrowUpRight size={17} />
         </Button>
-      </motion.div>
+      </div>
     </section>
   );
 };

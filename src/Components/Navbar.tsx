@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon, Download } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/router";
 
-const CV_PATH = "/Mahmoud-Hussein-CV.pdf";
+const CV_FILENAME = "mahmoud-hussien-abdulhaliem-fullstack-cv.pdf";
+const CV_PATH = `/${CV_FILENAME}`;
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -17,22 +19,15 @@ const navLinks = [
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [scrolled, setScrolled] = useState(false);
-  const [logoExpanded, setLogoExpanded] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const router = useRouter();
   const pathname = router.pathname;
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme as "light" | "dark");
-    document.documentElement.classList.toggle("dark", savedTheme === "dark");
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const saved = localStorage.getItem("theme");
+    const initial = saved === "light" || saved === "dark" ? saved : "dark";
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
 
   const toggleTheme = () => {
@@ -43,77 +38,35 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.4 }}
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-surface/80 backdrop-blur-lg border-b border-border shadow-sm"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="px-6 md:px-16 py-4 max-w-[1440px] mx-auto flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md transition-colors duration-300">
+      <nav className="relative px-5 md:px-10 py-3.5 max-w-[1120px] mx-auto flex items-center justify-between gap-4">
         <Link
           href="/"
-          onMouseEnter={() => setLogoExpanded(true)}
-          onMouseLeave={() => setLogoExpanded(false)}
-          onFocus={() => setLogoExpanded(true)}
-          onBlur={() => setLogoExpanded(false)}
-          className="relative flex items-center overflow-hidden"
-          aria-label={logoExpanded ? "Mahmoud Hussein" : "Mahmoud Hussein — home"}
+          className="relative z-10 flex shrink-0 items-center gap-2.5 group"
+          aria-label="Mahmoud Hussein — home"
         >
-          <motion.div
-            layout
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="flex items-center"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {logoExpanded ? (
-                <motion.span
-                  key="full"
-                  initial={{ opacity: 0, x: -12, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, x: -8, filter: "blur(4px)" }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-lg font-bold font-mono gradient-text tracking-tight whitespace-nowrap"
-                >
-                  Mahmoud Hussein
-                  <motion.span
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.15 }}
-                    className="text-secondary"
-                  >
-                    .
-                  </motion.span>
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="short"
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.25 }}
-                  className="text-lg font-bold font-mono gradient-text tracking-tight"
-                >
-                  MH
-                  <span className="text-secondary">.</span>
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </motion.div>
+          <Image
+            src="/mahmoud-avatar.jpg"
+            alt=""
+            width={32}
+            height={32}
+            priority
+            className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-border"
+          />
+          <span className="whitespace-nowrap text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+            Mahmoud Hussein
+          </span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:flex items-center gap-1">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:text-primary ${
+                className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                   pathname === link.href
-                    ? "text-primary"
-                    : "text-muted hover:bg-surface-elevated"
+                    ? "text-primary font-semibold"
+                    : "text-muted hover:text-foreground hover:bg-surface-elevated"
                 }`}
               >
                 {link.label}
@@ -129,30 +82,35 @@ const Navbar: React.FC = () => {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <motion.a
+        <div className="relative z-10 flex shrink-0 items-center gap-2.5">
+          <a
             href={CV_PATH}
-            download="Mahmoud-Hussein-CV.pdf"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-hover transition-colors shadow-sm"
+            download={CV_FILENAME}
+            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary-hover transition-colors shadow-sm"
           >
-            <Download size={16} />
+            <Download size={15} />
             Download CV
-          </motion.a>
-
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-border bg-surface-elevated text-foreground hover:border-primary/50 transition-colors"
-            aria-label="Toggle theme"
-          >
-            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
-          </motion.button>
+          </a>
 
           <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-surface text-foreground hover:border-primary/60 hover:text-primary transition-colors text-xs font-medium"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+            <span className="hidden sm:grid">
+              <span className="invisible col-start-1 row-start-1">Light</span>
+              <span className="col-start-1 row-start-1">
+                {theme === "light" ? "Dark" : "Light"}
+              </span>
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2.5 rounded-xl border border-border bg-surface-elevated"
+            className="md:hidden p-2 rounded-xl border border-border bg-surface text-foreground hover:border-primary/60 transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -166,51 +124,40 @@ const Navbar: React.FC = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden border-b border-border bg-surface/95 backdrop-blur-lg"
+            className="md:hidden overflow-hidden border-t border-border bg-background"
           >
-            <ul className="flex flex-col items-center gap-1 py-4 px-6">
-              {navLinks.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="w-full"
-                >
+            <ul className="flex flex-col gap-1 py-4 px-5">
+              {navLinks.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`block w-full text-center py-3 rounded-lg font-medium transition-colors ${
+                    className={`block w-full py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
                       pathname === link.href
-                        ? "text-primary bg-primary/10"
-                        : "text-muted hover:text-foreground hover:bg-surface-elevated"
+                        ? "text-primary bg-primary/10 font-semibold"
+                        : "text-foreground hover:bg-surface-elevated"
                     }`}
                   >
                     {link.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
-              <motion.li
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: navLinks.length * 0.05 }}
-                className="w-full pt-2"
-              >
+              <li className="pt-2">
                 <a
                   href={CV_PATH}
-                  download="Mahmoud-Hussein-CV.pdf"
+                  download={CV_FILENAME}
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-lg font-semibold bg-primary text-white hover:bg-primary-hover transition-colors"
+                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary-hover transition-colors"
                 >
-                  <Download size={18} />
+                  <Download size={16} />
                   Download CV
                 </a>
-              </motion.li>
+              </li>
             </ul>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };
 

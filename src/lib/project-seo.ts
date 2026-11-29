@@ -11,13 +11,13 @@ export function getProjectSEO(projectId: string) {
   if (!project) return null;
 
   return {
-    title: `${project.title} | Mahmoud Hussein Front-End Portfolio Project`,
+    title: `${project.title} | Mahmoud Hussein Full-Stack Portfolio Project`,
     description: project.description,
     path: `/projects/${project.id}`,
     keywords: [
       project.title,
       "Mahmoud Hussein Project",
-      "Front-End Development",
+      "Full-Stack Development",
       "React Portfolio",
     ],
     ogImage: project.image,
