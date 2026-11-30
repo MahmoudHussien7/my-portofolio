@@ -14,10 +14,10 @@ import {
 import { FadeIn } from "@/Components/ui/motion";
 
 const highlights = [
-  "Full-Stack Developer at Gi Properties (Dubai)",
-  "Previously Front-End Engineer at DiDi Global & Web Developer at OVZA LTD",
-  "Node.js, Express & RESTful APIs with PostgreSQL and MongoDB (Mongoose)",
-  "40% Core Web Vitals improvement migrating legacy EJS to Next.js + TypeScript",
+  "One engineer across UI, REST APIs, and databases — fewer handoffs",
+  "Obsessed with real-world speed, SEO visibility, and clean UX",
+  "Comfortable with both SQL (PostgreSQL) and NoSQL (MongoDB + Mongoose)",
+  "Builds internal tools so non-technical teams can publish on their own",
 ];
 
 interface EndpointDemo {

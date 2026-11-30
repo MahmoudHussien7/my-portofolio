@@ -56,7 +56,7 @@ const experienceData = [
 
 export function Experience() {
   return (
-    <section className="section-container">
+    <section id="experience" className="section-container">
       <SectionHeader
         label="Career"
         title="Professional Experience"

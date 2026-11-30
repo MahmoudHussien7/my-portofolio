@@ -7,7 +7,7 @@ import About from "@/Components/About";
 import CTA from "@/Components/CTA";
 import Contact from "@/Components/Contact";
 import ThreeStepsSection from "@/Components/ThreeSteps";
-import { Experience } from "@/Components/Exp";
+import ExperienceJourney from "@/Components/ExperienceJourney";
 import {
   PAGE_SEO,
   buildPersonSchema,
@@ -31,7 +31,7 @@ export default function Home() {
       <Features />
       <About />
       <Gallery />
-      <Experience />
+      <ExperienceJourney />
       <ThreeStepsSection />
       <CTA />
       <Contact />
