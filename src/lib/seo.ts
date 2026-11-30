@@ -1,15 +1,15 @@
 export const SITE_NAME = "Mahmoud Hussein";
-export const SITE_TITLE = "Mahmoud Hussein | Front-End Developer Portfolio";
+export const SITE_TITLE = "Mahmoud Hussein | Full-Stack Developer Portfolio";
 export const SITE_DESCRIPTION =
-  "Mahmoud Hussein is a Front-End Developer specializing in React, Next.js, and TypeScript. Fast, SEO-friendly web apps.";
+  "Mahmoud Hussein is a Full-Stack Developer specializing in React, Next.js, Node.js, Express, and PostgreSQL. End-to-end web apps from UI to API.";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://mahmoudhussein-sigma.vercel.app";
 export const SITE_LOCALE = "en_US";
 export const AUTHOR = {
   name: "Mahmoud Hussein Abdulhaliem",
   email: "mahmoudhu37@gmail.com",
-  jobTitle: "Front-End Developer",
-  linkedIn: "https://www.linkedin.com/in/mahmoud-hussien-7a5088349/",
+  jobTitle: "Full-Stack Developer",
+  linkedIn: "https://www.linkedin.com/in/mahmoud-hussien-abdulhaliem/",
   github: "https://github.com/MahmoudHussien7",
 };
 
@@ -24,60 +24,64 @@ export interface PageSEO {
 
 export const PAGE_SEO: Record<string, PageSEO> = {
   home: {
-    title: "Mahmoud Hussein | Front-End Developer — React & Next.js Expert",
+    title: "Mahmoud Hussein | Full-Stack Developer — React, Node & APIs",
     description:
-      "Hire Mahmoud Hussein — Front-End Developer all Over The World. React, Next.js, TypeScript, GA4, GTM, SEO, and scalable web architecture for global brands.",
+      "Hire Mahmoud Hussein — Full-Stack Developer building with React, Next.js, Node.js, Express, PostgreSQL, and MongoDB. REST APIs, SEO, and scalable web architecture.",
     path: "/",
     keywords: [
       "Mahmoud Hussein",
-      "Front-End Developer",
+      "Full-Stack Developer",
       "React Developer",
+      "Node.js Developer",
+      "Express Developer",
       "Next.js Developer",
       "Dubai Web Developer",
-      "TypeScript",
+      "PostgreSQL",
+      "MongoDB",
       "Portfolio",
     ],
-    ogImage: "/mahmoud1.png",
+    ogImage: "/mahmoud-profile.jpg",
   },
   about: {
-    title: "About Mahmoud Hussein | Front-End Developer Skills & Experience",
+    title: "About Mahmoud Hussein | Full-Stack Developer Skills & Experience",
     description:
-      "About Mahmoud Hussein — Front-End Developer skilled in React, Next.js, Tailwind, SEO, Google Search Console, GA4, and analytics-driven delivery.",
+      "About Mahmoud Hussein — Full-Stack Developer skilled in React, Next.js, Node.js, Express, PostgreSQL, MongoDB, REST APIs, SEO, and analytics-driven delivery.",
     path: "/about",
     keywords: [
       "About Mahmoud Hussein",
-      "Front-End Developer Experience",
-      "React Specialist",
+      "Full-Stack Developer Experience",
+      "Node.js Express",
       "Web Developer Dubai",
     ],
-    ogImage: "/mahmoud1.png",
+    ogImage: "/mahmoud-profile.jpg",
   },
   projects: {
-    title: "Projects by Mahmoud Hussein | React, Next.js & Web Portfolio",
+    title: "Projects by Mahmoud Hussein | Full-Stack Web Portfolio",
     description:
-      "Explore projects by Mahmoud Hussein: Gi Properties, agency sites, e-commerce demos, and headless CMS apps built with React, Next.js, and TypeScript.",
+      "Explore projects by Mahmoud Hussein: Gi Properties, agency sites, e-commerce demos, and apps built with React, Next.js, Node.js, and modern APIs.",
     path: "/projects",
     keywords: [
       "Mahmoud Hussein Projects",
-      "React Portfolio",
+      "Full-Stack Portfolio",
       "Next.js Projects",
+      "Node.js Projects",
       "Gi Properties",
       "Web Development Portfolio",
     ],
     ogImage: "/gi-properties.png",
   },
   contact: {
-    title: "Contact Mahmoud Hussein | Hire a Front-End Developer",
+    title: "Contact Mahmoud Hussein | Hire a Full-Stack Developer",
     description:
-      "Contact Mahmoud Hussein for React and Next.js development, SEO, GA4 setup, GTM integration, and scalable front-end architecture for your project.",
+      "Contact Mahmoud Hussein for full-stack development — React, Next.js, Node.js, Express, REST APIs, databases, SEO, and GA4 for your project.",
     path: "/contact",
     keywords: [
       "Contact Mahmoud Hussein",
-      "Hire Front-End Developer",
-      "React Freelancer",
+      "Hire Full-Stack Developer",
+      "Node.js Freelancer",
       "Web Developer Contact",
     ],
-    ogImage: "/mahmoud1.png",
+    ogImage: "/mahmoud-profile.jpg",
   },
 };
 
@@ -95,13 +99,19 @@ export function buildPersonSchema() {
     url: SITE_URL,
     email: AUTHOR.email,
     jobTitle: AUTHOR.jobTitle,
-    image: absoluteUrl("/mahmoud1.png"),
+    image: absoluteUrl("/mahmoud-profile.jpg"),
     sameAs: [AUTHOR.linkedIn, AUTHOR.github],
     knowsAbout: [
       "React",
       "Next.js",
       "TypeScript",
-      "Front-End Development",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "MongoDB",
+      "Mongoose",
+      "REST APIs",
+      "Full-Stack Development",
       "SEO",
       "Google Analytics",
       "Google Tag Manager",

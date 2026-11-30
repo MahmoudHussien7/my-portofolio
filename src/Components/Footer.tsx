@@ -26,7 +26,7 @@ const quickLinks = [
 
 const socialLinks = [
   {
-    href: "https://www.linkedin.com/in/mahmoud-hussien-7a5088349/",
+    href: "https://www.linkedin.com/in/mahmoud-hussien-abdulhaliem/",
     icon: Linkedin,
     label: "LinkedIn",
   },
@@ -63,21 +63,19 @@ const Footer: React.FC = () => {
                 Mahmoud Hussein
               </h2>
               <p className="text-muted leading-relaxed max-w-xs">
-                Front-End Developer crafting responsive, performant web
-                experiences with React, Next.js, and TypeScript.
+                Full-Stack Developer building end-to-end web apps with React,
+                Next.js, Node.js, Express, and modern databases.
               </p>
               <div className="space-y-2 text-sm">
                 <a
                   href="mailto:mahmoudhu37@gmail.com"
-                  className="flex items-center gap-2 text-muted hover:text-primary transition-colors"
-                >
+                  className="flex items-center gap-2 text-muted hover:text-primary transition-colors">
                   <Mail size={16} />
                   mahmoudhu37@gmail.com
                 </a>
                 <a
                   href="tel:+201026376434"
-                  className="flex items-center gap-2 text-muted hover:text-primary transition-colors"
-                >
+                  className="flex items-center gap-2 text-muted hover:text-primary transition-colors">
                   <Phone size={16} />
                   +20 102 637 6434
                 </a>
@@ -98,15 +96,13 @@ const Footer: React.FC = () => {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted hover:text-primary transition-colors"
-                      >
+                        className="text-muted hover:text-primary transition-colors">
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-muted hover:text-primary transition-colors"
-                      >
+                        className="text-muted hover:text-primary transition-colors">
                         {link.label}
                       </Link>
                     )}
@@ -131,8 +127,7 @@ const Footer: React.FC = () => {
                     whileHover={{ scale: 1.1, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                     className="p-3 rounded-xl border border-border bg-surface-elevated text-muted hover:text-primary hover:border-primary/40 transition-colors"
-                    aria-label={social.label}
-                  >
+                    aria-label={social.label}>
                     <social.icon size={20} />
                   </motion.a>
                 ))}
@@ -142,7 +137,9 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-border text-sm text-muted">
-          <p>© {new Date().getFullYear()} Mahmoud Hussein. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Mahmoud Hussein. All rights reserved.
+          </p>
           <p className="text-xs">
             Built with Next.js, Tailwind CSS & Framer Motion
           </p>

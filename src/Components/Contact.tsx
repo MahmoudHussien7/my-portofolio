@@ -65,7 +65,7 @@ const Contact: React.FC = () => {
   };
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-xl border border-border bg-surface text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all";
+    "w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all";
 
   return (
     <section id="contact" className="section-container">
@@ -136,7 +136,7 @@ const Contact: React.FC = () => {
               checked={formData.acceptedTerms}
               onChange={handleChange}
               required
-              className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary"
+              className="mt-1 h-4 w-4 rounded border-border bg-background accent-primary focus:ring-primary"
             />
             <label htmlFor="terms" className="text-sm text-muted">
               I accept the terms and agree to be contacted regarding my inquiry.
@@ -160,7 +160,7 @@ const Contact: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 className={`flex items-center gap-2 justify-center text-sm font-medium ${
-                  isSuccess ? "text-secondary" : "text-red-500"
+                  isSuccess ? "text-secondary" : "text-red-600 dark:text-red-400"
                 }`}
               >
                 {isSuccess ? <CheckCircle size={18} /> : <AlertCircle size={18} />}

@@ -1,5 +1,8 @@
 import SEO from "@/Components/SEO";
-import About from "../Components/About";
+import About from "@/Components/About";
+import Features from "@/Components/Features";
+import { Experience } from "@/Components/Exp";
+import CTA from "@/Components/CTA";
 import {
   PAGE_SEO,
   buildPersonSchema,
@@ -21,9 +24,10 @@ const AboutPage = () => {
           ]),
         ]}
       />
-      <main className="px-8 md:px-16 py-28 max-w-[1440px] mx-auto">
-        <About />
-      </main>
+      <About />
+      <Features />
+      <Experience />
+      <CTA />
     </>
   );
 };

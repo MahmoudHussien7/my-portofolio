@@ -15,7 +15,7 @@ const Testimonials: React.FC = () => {
       </div>
 
       {/* Testimonial Text */}
-      <blockquote className="text-2xl font-semibold text-gray-900 leading-relaxed max-w-3xl mx-auto">
+      <blockquote className="text-2xl font-semibold text-foreground leading-relaxed max-w-3xl mx-auto">
         "Mahmoud's attention to detail and creativity transformed our project
         beyond expectations. His ability to meet tight deadlines while
         maintaining quality is truly commendable."
@@ -30,10 +30,10 @@ const Testimonials: React.FC = () => {
           height={80}
           className="rounded-full"
         />
-        <h4 className="mt-4 text-lg font-medium text-gray-800">
+        <h4 className="mt-4 text-lg font-medium text-foreground">
           Sarah Johnson
         </h4>
-        <p className="text-gray-600">Project Manager, TechCorp</p>
+        <p className="text-muted">Project Manager, TechCorp</p>
       </div>
     </section>
   );

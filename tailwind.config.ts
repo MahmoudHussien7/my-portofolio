@@ -20,13 +20,15 @@ const config: Config = {
         primary: {
           DEFAULT: "var(--primary)",
           hover: "var(--primary-hover)",
+          foreground: "var(--primary-foreground)",
         },
         secondary: "var(--secondary)",
         accent: "var(--accent)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       animation: {
         float: "float 6s ease-in-out infinite",

@@ -13,7 +13,7 @@ interface SEOProps {
 
 export default function SEO({ seo, schema }: SEOProps) {
   const canonical = absoluteUrl(seo.path);
-  const ogImage = absoluteUrl(seo.ogImage || "/mahmoud1.png");
+  const ogImage = absoluteUrl(seo.ogImage || "/mahmoud-profile.jpg");
   const schemas = schema
     ? Array.isArray(schema)
       ? schema

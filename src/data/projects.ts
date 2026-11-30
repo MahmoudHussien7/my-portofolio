@@ -6,7 +6,7 @@ export const projects = [
       "Premium Dubai real estate platform featuring luxury listings, off-plan developments, community spotlights, market insights, and search filters built for global investors and homebuyers seeking opportunities.",
     image: "/gi-properties.png",
     details:
-      "Mahmoud Hussein led front-end development for Gi Properties, migrating giproperties.ae from legacy EJS to Next.js and TypeScript stacks. Core Web Vitals improved forty percent through SSR, SSG, Service Worker caching, and bundle optimization strategies. He built an internal CMS dashboard, applied schema markup, semantic HTML restructuring, GA4, and Google Tag Manager for measurable SEO and analytics growth across staging and production environments successfully worldwide today.",
+      "Mahmoud Hussein contributed as a full-stack developer at Gi Properties, shipping Next.js and TypeScript on the front end alongside Node.js, Express, and PostgreSQL-backed REST APIs. He helped migrate giproperties.ae from legacy EJS, improving Core Web Vitals through SSR, SSG, Service Worker caching, and bundle optimization. He built an internal CMS dashboard, applied schema markup and semantic HTML, and integrated GA4 and Google Tag Manager for measurable SEO and analytics growth across staging and production.",
     source_code: "none",
     Live_demo: "https://giproperties.ae",
   },
@@ -34,7 +34,7 @@ export const projects = [
     Live_demo: "https://careers-portal-red.vercel.app/dashboard/careers",
   },
   {
-    id: "1",
+    id: "aura-blogpost",
     title: "Aura Blogpost",
     description:
       "React blog platform where authenticated users publish, edit, and manage articles with Firebase auth, Tailwind CSS styling, and responsive layouts for readers on all devices.",
@@ -45,7 +45,7 @@ export const projects = [
     Live_demo: "https://aura-blogpost.vercel.app/",
   },
   {
-    id: "2",
+    id: "bellastore",
     title: "BellaStore",
     description:
       "Modern e-commerce showcase using React, Redux Toolkit, and Tailwind CSS with dynamic routing, polished product layouts, and scalable global state management for online retail experiences.",
@@ -56,7 +56,7 @@ export const projects = [
     Live_demo: "https://bella-priv.vercel.app/",
   },
   {
-    id: "3",
+    id: "ovza-ltd",
     title: "OVZA LTD",
     description:
       "Professional offshore company website built with WordPress, HTML, CSS, and JavaScript featuring corporate branding, service pages, and cross-browser responsive performance for international business clients globally.",
@@ -67,7 +67,7 @@ export const projects = [
     Live_demo: "https://ovza.com/",
   },
   {
-    id: "4",
+    id: "gates-of-egypt",
     title: "Gates of Egypt",
     description:
       "Immersive Egypt travel landing page using Next.js, TypeScript, Tailwind CSS, and Chakra UI to showcase destinations, heritage storytelling, and responsive layouts for tourism audiences online.",
@@ -78,7 +78,7 @@ export const projects = [
     Live_demo: "https://gates-of-egypt.vercel.app/",
   },
   {
-    id: "5",
+    id: "nextjs-wordpress-cms",
     title: "Next.js + WordPress CMS",
     description:
       "Headless WordPress CMS project using Next.js fifteen, Apollo Client, and GraphQL for dashboard-driven publishing, smooth CRUD workflows, and decoupled scalable modern front-end architecture patterns today.",
@@ -89,7 +89,7 @@ export const projects = [
     Live_demo: "none",
   },
   {
-    id: "10",
+    id: "the-hires-lab",
     title: "The Hires Lab",
     description:
       "Human resources platform with blog, admin dashboard, review system, and newsletter subscriptions built using Next.js and Tailwind CSS with API-driven content delivery for HR teams.",
@@ -100,7 +100,7 @@ export const projects = [
     Live_demo: "https://hireslab.vercel.app/",
   },
   {
-    id: "11",
+    id: "birds-marketing-agency",
     title: "Birds Marketing Agency",
     description:
       "Marketing agency website with campaign showcases, blog publishing, review modules, and newsletter growth tools powered by Next.js, Tailwind CSS, and backend API integrations for clients.",
@@ -111,7 +111,7 @@ export const projects = [
     Live_demo: "https://www.birds-marketingag.com/",
   },
   {
-    id: "12",
+    id: "spudy-fries",
     title: "Spudy Fries",
     description:
       "E-commerce storefront for fries and side dishes built with Next.js, TypeScript, and Tailwind CSS v4 featuring product catalogs, modern UI patterns, and conversion-focused mobile-first layouts.",

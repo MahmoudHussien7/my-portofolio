@@ -9,19 +9,19 @@ import { motion } from "framer-motion";
 
 const experienceData = [
   {
-    title: "Front-End Developer",
+    title: "Full-Stack Developer",
     company: "Gi Properties",
     location: "Dubai, UAE",
     period: "Oct 2025 - Present",
     type: "Full-time",
     achievements: [
+      "Built and maintained RESTful APIs with Node.js and Express, integrating PostgreSQL for property data, listings, and internal tooling.",
+      "Collaborated across the stack to design API contracts, optimize client–server payloads, and ship features from database schema through UI.",
       "Led the front-end migration from a legacy EJS-based architecture to a modern Next.js + TypeScript stack, improving Core Web Vitals (LCP/FID) by 40%.",
       "Optimized the legacy EJS setup with structured package management and Webpack bundling, reducing asset size and improving load performance.",
       "Implemented caching strategies using Service Workers, decreasing repeat load times and improving overall user experience.",
-      "Collaborated with the backend team to refine API contracts, reduce redundant client-server requests, and enhance SEO performance.",
-      "Designed a scalable front-end architecture leveraging SSR and SSG in Next.js to improve indexing, performance, and user engagement.",
+      "Designed a scalable architecture leveraging SSR and SSG in Next.js alongside backend services to improve indexing, performance, and engagement.",
       "Built a custom internal CMS dashboard enabling SEO and content teams to manage dynamic assets independently.",
-      "Established performance monitoring workflows using Lighthouse audits and real user metrics.",
       "Applied technical SEO strategies including semantic HTML restructuring and structured data (schema markup).",
     ],
   },
@@ -60,22 +60,14 @@ export function Experience() {
       <SectionHeader
         label="Career"
         title="Professional Experience"
-        description="My journey in web development — building modern applications and delivering exceptional user experiences."
+        description="My journey building modern full-stack applications — from React UIs to Node APIs and databases."
       />
 
-      <div className="relative">
-        <div className="absolute left-8 top-0 bottom-0 w-0.5 hidden md:block bg-gradient-to-b from-primary via-accent to-secondary opacity-40" />
-
-        <div className="space-y-10">
+      <div className="space-y-4">
           {experienceData.map((job, index) => (
             <FadeIn key={job.company} delay={index * 0.1} direction="up">
               <div className="relative">
-                <motion.div
-                  whileHover={{ scale: 1.2 }}
-                  className="absolute left-6 w-4 h-4 rounded-full hidden md:block bg-gradient-to-r from-primary to-secondary border-4 border-surface shadow-glow"
-                />
-
-                <Card className="md:ml-16 border border-border bg-surface hover:border-primary/40 hover:shadow-card transition-all duration-300">
+                <Card className="border border-border bg-surface">
                   <CardHeader className="pb-4">
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
                       <div className="space-y-3">
@@ -123,10 +115,11 @@ export function Experience() {
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: i * 0.05 }}
-                          className="flex items-start gap-3"
-                        >
+                          className="flex items-start gap-3">
                           <div className="w-1.5 h-1.5 rounded-full mt-2.5 flex-shrink-0 bg-gradient-to-r from-primary to-secondary" />
-                          <p className="text-muted leading-relaxed">{achievement}</p>
+                          <p className="text-muted leading-relaxed">
+                            {achievement}
+                          </p>
                         </motion.li>
                       ))}
                     </ul>
@@ -135,7 +128,6 @@ export function Experience() {
               </div>
             </FadeIn>
           ))}
-        </div>
       </div>
     </section>
   );

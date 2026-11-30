@@ -11,30 +11,19 @@ const CTA: React.FC = () => {
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="relative overflow-hidden rounded-3xl px-8 py-16 md:py-20 text-center"
+        className="rounded-2xl border border-border bg-surface px-8 py-14 md:px-12"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1e1b4b] via-[#4338ca] to-[#0f766e]" />
-        <div className="absolute inset-0 opacity-40">
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-secondary blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-accent blur-3xl" />
-        </div>
-
-        <div className="relative z-10">
-          <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight">
-            Ready to Elevate Your Project?
+        <div>
+          <p className="kicker">Next</p>
+          <h2 className="mt-3 text-4xl md:text-5xl text-foreground">
+            If it needs a UI, an API, and a database, I can own it.
           </h2>
-          <p className="mt-4 text-lg max-w-2xl mx-auto text-white/80">
-            Let&apos;s build something amazing together. Get in touch and
-            let&apos;s discuss your next project.
+          <p className="mt-4 max-w-xl text-muted">
+            Tell me what you are building. I will tell you how I would ship it.
           </p>
           <div className="mt-8">
-            <Button
-              href="/contact"
-              variant="secondary"
-              size="lg"
-              className="bg-white text-[#1e1b4b] hover:bg-white/90"
-            >
-              Get Started <ArrowRight size={18} />
+            <Button href="/contact" size="lg">
+              Get in touch <ArrowRight size={18} />
             </Button>
           </div>
         </div>

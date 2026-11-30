@@ -1,112 +1,156 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/Components/ui/button";
+import { ArrowRight, ArrowUpRight, Check, Copy, MapPin } from "lucide-react";
 import { FadeIn } from "@/Components/ui/motion";
+import { Button } from "@/Components/ui/button";
+
+const EMAIL = "mahmoudhu37@gmail.com";
+
+const stats = [
+  { value: "40%", label: "Faster Core Web Vitals (LCP/INP) at Gi Properties" },
+  { value: "13 Markets", label: "Localized in production at DiDi Global" },
+  { value: "End-to-End", label: "React & Next.js · Node & Express · SQL & NoSQL" },
+];
+
+const stackPills = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "PostgreSQL",
+  "MongoDB",
+];
 
 const Hero: React.FC = () => {
-  const strings = [
-    "Mahmoud Hussien",
-    "a Front-End Developer",
-    "a React Specialist",
-  ];
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [speed, setSpeed] = useState(150);
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const handleTyping = () => {
-      const currentString = strings[index];
-      if (isDeleting) {
-        setText((prev) => prev.slice(0, -1));
-      } else {
-        setText((prev) => currentString.slice(0, prev.length + 1));
-      }
-
-      if (!isDeleting && text === currentString) {
-        setTimeout(() => setIsDeleting(true), 1200);
-        setSpeed(50);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % strings.length);
-        setSpeed(150);
-      }
-    };
-
-    const typingInterval = setInterval(handleTyping, speed);
-    return () => clearInterval(typingInterval);
-  }, [text, isDeleting, speed, strings, index]);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   return (
-    <section className="section-container relative overflow-hidden min-h-[85vh] flex items-center">
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full bg-secondary/20 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent/10 blur-3xl" />
-      </div>
-
-      <div className="flex flex-col md:flex-row items-center justify-between gap-12 w-full">
-        <FadeIn direction="right" className="text-center md:text-left md:w-1/2">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6"
-          >
-            <Sparkles size={16} />
-            Available for new opportunities
-          </motion.div>
-
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.1]">
-            Crafting digital experiences with{" "}
-            <span className="gradient-text block mt-2">
-              {text}
-              <span className="blinking-cursor">|</span>
-            </span>
-          </h1>
-
-          <p className="mt-6 text-lg md:text-xl text-muted max-w-xl leading-relaxed">
-            I build responsive, performant web applications using React,
-            Next.js, and modern front-end tooling — turning ideas into polished
-            products.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
-            <Button href="/projects" size="lg">
-              View Projects
-            </Button>
-            <Button href="/contact" variant="outline" size="lg">
-              Get in Touch <ArrowRight size={18} />
-            </Button>
+    <section className="section-container pt-10 md:pt-16 pb-12">
+      <FadeIn>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <Image
+                src="/mahmoud-avatar.jpg"
+                alt="Mahmoud Hussein"
+                width={88}
+                height={88}
+                priority
+                className="h-18 w-18 md:h-20 md:w-20 rounded-full object-cover ring-2 ring-border shadow-sm"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full bg-primary ring-2 ring-background"
+              />
+            </div>
+            <div>
+              <p className="text-base font-semibold text-foreground">
+                Full-Stack Software Engineer
+              </p>
+              <p className="mt-0.5 text-sm font-medium text-muted flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="text-primary font-semibold">Now</span>
+                <span>·</span>
+                <span>Gi Properties, Dubai</span>
+                <span className="hidden sm:inline">·</span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin size={13} className="text-secondary" /> Cairo, Egypt
+                </span>
+              </p>
+            </div>
           </div>
-        </FadeIn>
 
-        <FadeIn
-          delay={0.2}
-          direction="left"
-          className="md:w-1/2 flex justify-center"
-        >
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="relative"
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-foreground">
+            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+            Available for full-stack roles & projects
+          </span>
+        </div>
+
+        <h1 className="mt-9 text-5xl sm:text-7xl md:text-[5.25rem] leading-[1.02] text-foreground">
+          Mahmoud <span className="italic text-primary">Hussein</span>
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-lg md:text-xl leading-[1.7] text-muted">
+          Software engineer working across{" "}
+          <strong className="font-semibold text-foreground">
+            front-end interfaces, RESTful APIs, and databases
+          </strong>
+          . I build fast, search-ready web platforms with{" "}
+          <strong className="font-semibold text-foreground">
+            React, Next.js, and TypeScript
+          </strong>{" "}
+          paired with{" "}
+          <strong className="font-semibold text-foreground">
+            Node.js, Express, PostgreSQL, and MongoDB
+          </strong>
+          .
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {stackPills.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-lg border border-border bg-surface px-3 py-1 text-xs font-mono font-medium text-foreground hover:border-primary/60 transition-colors"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button href="/projects" size="md">
+            Selected Work <ArrowRight size={17} />
+          </Button>
+          <Button href="/contact" variant="outline" size="md">
+            Start a Project <ArrowUpRight size={17} />
+          </Button>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs md:text-sm font-mono font-medium text-foreground hover:border-secondary hover:text-secondary transition-colors"
           >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary via-accent to-secondary opacity-30 blur-2xl scale-110" />
-            <Image
-              src="/mahmoud1.png"
-              alt="Mahmoud Hussien"
-              width={480}
-              height={480}
-              priority
-              className="relative rounded-3xl shadow-2xl ring-1 ring-border"
-            />
-          </motion.div>
-        </FadeIn>
-      </div>
+            {copied ? (
+              <>
+                <Check size={15} className="text-primary" />
+                <span>Copied email!</span>
+              </>
+            ) : (
+              <>
+                <Copy size={15} className="text-muted" />
+                <span>{EMAIL}</span>
+              </>
+            )}
+          </button>
+        </div>
+      </FadeIn>
+
+      <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-border pt-8">
+        {stats.map((item) => (
+          <div
+            key={item.label}
+            className="rounded-2xl border border-border bg-surface p-5 hover:border-primary/40 transition-colors"
+          >
+            <dt className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+              {item.value}
+            </dt>
+            <dd className="mt-1.5 text-sm leading-relaxed text-muted">
+              {item.label}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 };
