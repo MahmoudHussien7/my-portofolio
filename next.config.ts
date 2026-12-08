@@ -29,6 +29,21 @@ const nextConfig: NextConfig = {
       { source: "/projects/10", destination: "/projects/the-hires-lab", permanent: true },
       { source: "/projects/11", destination: "/projects/birds-marketing-agency", permanent: true },
       { source: "/projects/12", destination: "/projects/spudy-fries", permanent: true },
+      {
+        source: "/Mahmoud-Hussein-CV.pdf",
+        destination: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        permanent: true,
+      },
+      {
+        source: "/Mahmoud%20Hussein%20Abdulhaliem%20\\(1\\).pdf",
+        destination: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        permanent: true,
+      },
+      {
+        source: "/Mahmoud%20Hussein%20Abdulhaliem%20%281%29.pdf",
+        destination: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        permanent: true,
+      },
     ];
   },
 };
