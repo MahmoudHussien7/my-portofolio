@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter } from "next/router";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import { projects } from "@/data/projects";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,25 +9,17 @@ import { FadeIn } from "@/Components/ui/motion";
 import SEO from "@/Components/SEO";
 import { getProjectSEO, getProjectSchema } from "@/lib/project-seo";
 
-const ProjectPage = () => {
-  const router = useRouter();
-  const { id } = router.query;
-  const projectId = typeof id === "string" ? id : "";
+interface ProjectPageProps {
+  projectId: string;
+}
+
+const ProjectPage = ({ projectId }: ProjectPageProps) => {
   const project = projects.find((proj) => proj.id === projectId);
   const seo = getProjectSEO(projectId);
   const schema = getProjectSchema(projectId);
 
   if (!project || !seo || !schema) {
-    return (
-      <main className="section-container text-center">
-        <p className="text-xl text-muted">Project not found.</p>
-        <div className="mt-6">
-          <Button href="/projects" variant="outline">
-            <ArrowLeft size={18} /> Back to Projects
-          </Button>
-        </div>
-      </main>
-    );
+    throw new Error(`No project content for "${projectId}"`);
   }
 
   return (
@@ -89,6 +79,20 @@ const ProjectPage = () => {
       </main>
     </>
   );
+};
+
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: projects.map((project) => ({ params: { id: project.id } })),
+  fallback: false,
+});
+
+export const getStaticProps: GetStaticProps<ProjectPageProps> = ({ params }) => {
+  const projectId = typeof params?.id === "string" ? params.id : "";
+  if (!projects.some((project) => project.id === projectId)) {
+    return { notFound: true };
+  }
+
+  return { props: { projectId } };
 };
 
 export default ProjectPage;

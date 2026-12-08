@@ -87,7 +87,10 @@ const ENDPOINTS: EndpointDemo[] = [
   },
 ];
 
-const About: React.FC = () => {
+const About: React.FC<{ headingLevel?: "h1" | "h2" }> = ({
+  headingLevel = "h2",
+}) => {
+  const Heading = headingLevel === "h1" ? "h1" : "h2";
   const [activeId, setActiveId] = useState<string>("stack");
   const [stepIndex, setStepIndex] = useState<number>(2);
   const [deploys, setDeploys] = useState<number>(42);
@@ -114,9 +117,15 @@ const About: React.FC = () => {
       <div className="flex items-end justify-between gap-6 border-b border-border pb-4 mb-10">
         <div>
           <p className="kicker">About Me</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-foreground">
+          <Heading
+            className={
+              headingLevel === "h1"
+                ? "mt-2 text-3xl md:text-4xl font-bold font-sans tracking-tight text-foreground"
+                : "mt-2 text-3xl md:text-4xl font-bold text-foreground"
+            }
+          >
             From database schema to the interface people touch.
-          </h2>
+          </Heading>
         </div>
         <Link
           href="/about"

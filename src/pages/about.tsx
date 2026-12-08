@@ -24,7 +24,7 @@ const AboutPage = () => {
           ]),
         ]}
       />
-      <About />
+      <About headingLevel="h1" />
       <Features />
       <Experience />
       <CTA />

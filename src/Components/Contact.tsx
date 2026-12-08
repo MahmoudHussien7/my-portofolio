@@ -7,7 +7,9 @@ import { SectionHeader } from "@/Components/ui/section-header";
 import { FadeIn } from "@/Components/ui/motion";
 import { Button } from "@/Components/ui/button";
 
-const Contact: React.FC = () => {
+const Contact: React.FC<{ headingLevel?: "h1" | "h2" }> = ({
+  headingLevel = "h2",
+}) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -70,6 +72,7 @@ const Contact: React.FC = () => {
   return (
     <section id="contact" className="section-container">
       <SectionHeader
+        headingLevel={headingLevel}
         label="Contact"
         title="Get in Touch"
         description="Have a project in mind? I'd love to hear about it. Let's build something great together."

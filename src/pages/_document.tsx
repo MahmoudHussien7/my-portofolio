@@ -1,5 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import { SITE_NAME, SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
+import { SITE_NAME, absoluteUrl } from "@/lib/seo";
 
 const themeInitScript = `
 (function () {
@@ -30,7 +30,6 @@ export default function Document() {
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
-        <meta name="description" content={SITE_DESCRIPTION} />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:image" content={absoluteUrl("/mahmoud-profile.jpg")} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

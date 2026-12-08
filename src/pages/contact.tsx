@@ -19,7 +19,7 @@ const Contact = () => {
           ]),
         ]}
       />
-      <Contactc />
+      <Contactc headingLevel="h1" />
     </>
   );
 };

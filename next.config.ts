@@ -1,9 +1,26 @@
 import type { NextConfig } from "next";
 
+const CANONICAL_ORIGIN = "https://mahmoudhussein-sigma.vercel.app";
+const LEGACY_HOST = "my-portofolio-sigma-flame.vercel.app";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // Dashboard domain redirects are 307 and run before the app. This 308
+      // applies once that old hostname is actually served by this deployment.
+      {
+        source: "/",
+        has: [{ type: "host", value: LEGACY_HOST }],
+        destination: `${CANONICAL_ORIGIN}/`,
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: LEGACY_HOST }],
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      },
       { source: "/projects/1", destination: "/projects/aura-blogpost", permanent: true },
       { source: "/projects/2", destination: "/projects/bellastore", permanent: true },
       { source: "/projects/3", destination: "/projects/ovza-ltd", permanent: true },
