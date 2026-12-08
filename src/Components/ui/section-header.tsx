@@ -9,6 +9,7 @@ interface SectionHeaderProps {
   description?: string;
   align?: "center" | "left";
   variant?: "default" | "light";
+  headingLevel?: "h1" | "h2";
 }
 
 export function SectionHeader({
@@ -17,7 +18,9 @@ export function SectionHeader({
   description,
   align = "left",
   variant = "default",
+  headingLevel = "h2",
 }: SectionHeaderProps) {
+  const Heading = headingLevel === "h1" ? "h1" : "h2";
   const isLight = variant === "light";
 
   return (
@@ -35,14 +38,15 @@ export function SectionHeader({
       {label && (
         <p className={cn("kicker mb-2", isLight && "text-white/80")}>{label}</p>
       )}
-      <h2
+      <Heading
         className={cn(
           "text-3xl md:text-4xl font-bold tracking-tight",
+          headingLevel === "h1" && "font-sans",
           isLight ? "text-white" : "text-foreground"
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p
           className={cn(

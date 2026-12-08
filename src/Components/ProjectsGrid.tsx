@@ -12,6 +12,7 @@ const ProjectsGrid = () => {
   return (
     <section className="section-container">
       <SectionHeader
+        headingLevel="h1"
         label="Portfolio"
         title="All Projects"
         description="Full-stack platforms, admin dashboards, headless CMS sites, and responsive web applications."
