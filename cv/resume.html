@@ -7,11 +7,22 @@
     Public catalog figures checked on giproperties.ae on 6 Dec 2026:
     3,123 off-plan projects, 85 sale listings, 304 communities,
     646 developers, 129 blogs, 7,953 URLs in sitemap.xml.
+
+    Rebuild the PDF after editing (needs the Inter font installed):
+    google-chrome --headless --no-pdf-header-footer \
+      --print-to-pdf=public/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf cv/resume.html
   -->
   <style>
     @page {
       size: A4;
-      margin: 9mm 11mm 8mm;
+      margin: 10mm 13mm 9mm;
+    }
+
+    :root {
+      --ink: #1b1f24;
+      --muted: #56606b;
+      --accent: #1e4d8c;
+      --rule: #c9d3e0;
     }
 
     * { box-sizing: border-box; }
@@ -20,179 +31,239 @@
       margin: 0;
       padding: 0;
       background: #fff;
-      color: #1a1a1a;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9.15pt;
-      line-height: 1.32;
+      color: var(--ink);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      font-size: 8.7pt;
+      line-height: 1.36;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 16.5pt;
-      letter-spacing: 0.4px;
-      line-height: 1.05;
-    }
-
-    .role {
-      margin: 1px 0 0;
-      font-size: 10.5pt;
-      font-weight: 700;
-    }
-
-    .contact, .links {
-      margin: 1px 0 0;
-      font-size: 8.3pt;
-      color: #222;
-    }
-
-    .links a {
-      color: #1a1a1a;
+    a {
+      color: inherit;
       text-decoration: none;
-    }
-
-    h2 {
-      margin: 7px 0 3px;
-      padding-bottom: 1px;
-      border-bottom: 1.5px solid #1a1a1a;
-      font-size: 9.4pt;
-      letter-spacing: 0.7px;
-      line-height: 1.2;
     }
 
     p { margin: 0; }
 
-    .summary { text-align: justify; }
+    header {
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--accent);
+    }
 
-    .job { margin-top: 5px; }
+    h1 {
+      margin: 0;
+      font-size: 19pt;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
 
-    .job-top, .meta {
+    .role {
+      margin-top: 2px;
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact {
+      margin-top: 4px;
+      font-size: 8.4pt;
+      color: var(--muted);
+    }
+
+    .contact span + span::before,
+    .contact a + a::before {
+      content: "|";
+      margin: 0 6px;
+      color: var(--rule);
+    }
+
+    h2 {
+      margin: 11px 0 5px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 8.6pt;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
+    .entry { break-inside: avoid; }
+
+    .entry + .entry { margin-top: 7px; }
+
+    .row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
     }
 
-    .job-top strong { font-size: 9.5pt; }
-
-    .dates {
+    .row strong {
+      font-size: 9.6pt;
       font-weight: 700;
+    }
+
+    .org { color: var(--muted); }
+
+    .org b {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dates, .link {
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: var(--muted);
       white-space: nowrap;
     }
 
-    .meta {
-      font-size: 8.5pt;
-      margin-top: 0;
+    .stack {
+      font-size: 8.4pt;
+      color: var(--muted);
     }
 
     ul {
-      margin: 2px 0 0;
-      padding-left: 14px;
+      margin: 3px 0 0;
+      padding-left: 13px;
     }
 
-    li { margin: 0 0 1px; }
+    li { margin: 0 0 2px; }
 
-    .skills p { margin: 0 0 1px; }
+    li::marker { color: var(--accent); }
 
-    .skills strong { font-weight: 700; }
+    .projects .entry + .entry { margin-top: 5px; }
 
-    .edu, .certs, .extra {
-      margin: 0 0 1px;
+    .skills {
+      margin: 0;
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      column-gap: 12px;
+      row-gap: 2px;
     }
 
-    .edu {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .skills dt { font-weight: 700; }
 
-    .edu span:last-child { white-space: nowrap; }
+    .skills dd { margin: 0; }
+
+    .edu + .edu { margin-top: 2px; }
+
+    .edu span:first-child b { font-weight: 600; }
+
+    .plain + .plain { margin-top: 2px; }
   </style>
 </head>
 <body>
-  <h1>MAHMOUD HUSSIEN ABDULHALIEM</h1>
-  <p class="role">Full-Stack Software Engineer</p>
-  <p class="contact">New Cairo, Egypt | +20 102 637 6434 | mahmoudhu37@gmail.com</p>
-  <p class="links">
-    <a href="https://linkedin.com/in/mahmoud-hussien-abdulhaliem">linkedin.com/in/mahmoud-hussien-abdulhaliem</a>
-    |
-    <a href="https://github.com/MahmoudHussien7">github.com/MahmoudHussien7</a>
-    |
-    <a href="https://mahmoudhussein-sigma.vercel.app">mahmoudhussein-sigma.vercel.app</a>
-  </p>
+  <header>
+    <h1>MAHMOUD HUSSIEN ABDULHALIEM</h1>
+    <p class="role">Full-Stack Software Engineer</p>
+    <p class="contact">
+      <span>New Cairo, Egypt</span><span>+20 102 637 6434</span><span><a href="mailto:mahmoudhu37@gmail.com">mahmoudhu37@gmail.com</a></span>
+    </p>
+    <p class="contact">
+      <a href="https://linkedin.com/in/mahmoud-hussien-abdulhaliem">linkedin.com/in/mahmoud-hussien-abdulhaliem</a><a href="https://github.com/MahmoudHussien7">github.com/MahmoudHussien7</a><a href="https://mahmoudhussein-sigma.vercel.app">mahmoudhussein-sigma.vercel.app</a>
+    </p>
+  </header>
 
   <h2>PROFESSIONAL SUMMARY</h2>
-  <p class="summary">
-    Full-Stack Software Engineer building production web apps with React, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and MongoDB. At Gi Properties, the APIs and Next.js app serve 3,123 off-plan projects and 85 live sale listings, and migrating the legacy EJS site improved Core Web Vitals (LCP/INP) by 40%. Localized a DiDi mobility product for 13 countries and cut OVZA production errors by 30% over six months.
+  <p>
+    Full-Stack Software Engineer building production web apps with React, Next.js, TypeScript, Node.js, and PostgreSQL. Led the migration of giproperties.ae from a legacy EJS codebase to Next.js, improving Core Web Vitals (LCP/INP) by 40%.
   </p>
 
   <h2>WORK EXPERIENCE</h2>
 
-  <div class="job">
-    <div class="job-top">
+  <div class="entry">
+    <div class="row">
       <strong>Full-Stack Developer</strong>
       <span class="dates">Oct 2025 – Present</span>
     </div>
-    <div class="meta">
-      <span>Gi Properties | Dubai, UAE | Full-time</span>
-    </div>
+    <p class="org"><b>Gi Properties</b> | Dubai, UAE | Full-time</p>
     <ul>
       <li>Built and maintained Node.js and Express REST APIs on PostgreSQL that serve search and detail for 3,123 off-plan projects and 85 live sale listings on giproperties.ae.</li>
       <li>Defined API contracts for buy, rent, off-plan, and community search and shipped them from the PostgreSQL schema to the Next.js UI, one payload shape across 304 community pages.</li>
-      <li>Led the phased migration from a legacy EJS codebase to Next.js and TypeScript (SSR/SSG), improving Core Web Vitals (LCP/INP) by 40%.</li>
-      <li>Built an internal CMS so SEO and content teams publish without an engineering deploy; they now update 129 market articles on their own.</li>
+      <li>Led the migration from legacy EJS to Next.js and TypeScript (SSR/SSG), improving Core Web Vitals (LCP/INP) by 40%.</li>
+      <li>Built an internal CMS so SEO and content teams publish 129 market articles without an engineering deploy.</li>
       <li>Set reusable UI patterns for listing, community, and marketing templates shared by 646 developer profiles, and enforced TypeScript strict mode, ESLint, and code review so new pages reuse those patterns.</li>
-      <li>Rebuilt the Webpack pipeline and added Service Worker caching so repeat visits across 7,900+ public URLs reuse cached assets instead of a full download.</li>
-      <li>Added semantic HTML and schema markup on the listing, community, and project templates, and instrumented GA4, GTM, Lighthouse, and real-user monitoring so the team can see which templates are slow or missing from search.</li>
+      <li>Rebuilt the Webpack pipeline and added Service Worker caching so repeat visits across 7,900+ URLs reuse cached assets.</li>
     </ul>
   </div>
 
-  <div class="job">
-    <div class="job-top">
+  <div class="entry">
+    <div class="row">
       <strong>Front-End Developer</strong>
       <span class="dates">May 2025 – Sep 2025</span>
     </div>
-    <div class="meta">
-      <span>DiDi Global | Beijing, China | Full-time</span>
-    </div>
+    <p class="org"><b>DiDi Global</b> | Beijing, China | Full-time</p>
     <ul>
       <li>Built responsive Next.js and TypeScript interfaces for a global mobility product and released them in 13 country markets.</li>
-      <li>Integrated React Intl and i18next for those 13 countries, so a locale change ships with the release instead of as a separate hotfix.</li>
+      <li>Integrated React Intl and i18next for those 13 countries, so locale changes ship with the release, not as a hotfix.</li>
       <li>Completed a Tailwind CSS v4 compatibility pass on the shared components and configured GTM tags and triggers, giving all 13 markets one stylesheet and one analytics setup.</li>
     </ul>
   </div>
 
-  <div class="job">
-    <div class="job-top">
+  <div class="entry">
+    <div class="row">
       <strong>Web Developer</strong>
       <span class="dates">Sep 2024 – Feb 2025</span>
     </div>
-    <div class="meta">
-      <span>OVZA LTD | United Kingdom | Contract (Remote)</span>
-    </div>
+    <p class="org"><b>OVZA LTD</b> | United Kingdom | Contract (Remote)</p>
     <ul>
-      <li>Built responsive, accessible HTML5, CSS3, and JavaScript pages for OVZA’s company-formation site and connected third-party REST/JSON APIs, with technical SEO and lighter assets so service and contact flows stay usable on mobile for international clients.</li>
-      <li>Reduced production error rates by 30% over six months through Git code reviews, systematic debugging, and structured UI component testing.</li>
+      <li>Built responsive, accessible HTML5, CSS3, and JavaScript pages for OVZA’s company-formation site and connected third-party REST/JSON APIs, with technical SEO and lighter assets so service and contact flows stay usable on mobile.</li>
+      <li>Reduced production error rates by 30% over six months through Git code reviews, debugging, and UI component testing.</li>
     </ul>
   </div>
 
-  <h2>TECHNICAL SKILLS</h2>
-  <div class="skills">
-    <p><strong>Languages:</strong> JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3, JSON, Dart</p>
-    <p><strong>Front-End:</strong> React, Next.js (SSR, SSG), Angular, Redux, Redux Toolkit, Zustand, Tailwind CSS, Sass, Radix UI, Chakra UI, Framer Motion</p>
-    <p><strong>Back-End:</strong> Node.js, Express.js, RESTful APIs, REST API Design, CRUD Operations, Authentication &amp; Authorization, Middleware, npm</p>
-    <p><strong>Databases:</strong> PostgreSQL, MongoDB, Mongoose, Relational &amp; NoSQL Data Modeling</p>
-    <p><strong>Tools &amp; DevOps:</strong> Git, GitHub, Webpack, ESLint, TypeScript Strict Mode, Service Workers, Cypress, Agile Delivery, AI-Assisted Development</p>
-    <p><strong>Performance &amp; SEO:</strong> Core Web Vitals, Lighthouse, Real-User Monitoring (RUM), Caching, Technical SEO, Structured Data, Google Analytics (GA4), Google Tag Manager (GTM)</p>
+  <h2>SELECTED PROJECTS</h2>
+  <div class="projects">
+    <div class="entry">
+      <div class="row">
+        <span><strong>Careers Portal</strong> <span class="stack">| Next.js, TypeScript, React Hook Form, Zod, Recharts</span></span>
+        <a class="link" href="https://careers-portal-red.vercel.app/dashboard/careers">careers-portal-red.vercel.app</a>
+      </div>
+      <p>Recruitment dashboard extracted from the Gi Properties CMS: job postings, candidate pipeline, CV inbox, screening-form builder, and hiring analytics in 7 views, with Zod-validated forms and a same-origin API proxy.</p>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span><strong>BellaStore</strong> <span class="stack">| React, Redux Toolkit, Firebase, Stripe, Tailwind CSS</span></span>
+        <a class="link" href="https://bellastore.vercel.app">bellastore.vercel.app</a>
+      </div>
+      <p>E-commerce store with cart, wishlist, Stripe checkout, and Firebase auth, plus an admin dashboard for products and orders.</p>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span><strong>Birds Marketing Agency</strong> <span class="stack">| Next.js, Tailwind CSS, REST APIs</span></span>
+        <a class="link" href="https://www.birds-marketingag.com">birds-marketingag.com</a>
+      </div>
+      <p>Live client site with case studies, blog, client reviews, and newsletter signup, managed from an internal dashboard.</p>
+    </div>
   </div>
 
+  <h2>TECHNICAL SKILLS</h2>
+  <dl class="skills">
+    <dt>Languages</dt>
+    <dd>JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3, Dart</dd>
+    <dt>Front-End</dt>
+    <dd>React, Next.js (SSR, SSG), Angular, Redux Toolkit, Zustand, Tailwind CSS, Sass, Radix UI</dd>
+    <dt>Back-End</dt>
+    <dd>Node.js, Express.js, REST API Design, Authentication &amp; Authorization, Middleware</dd>
+    <dt>Databases</dt>
+    <dd>PostgreSQL, MongoDB, Mongoose, Firebase, Relational &amp; NoSQL Data Modeling</dd>
+    <dt>Tools</dt>
+    <dd>Git, GitHub, Webpack, ESLint, Service Workers, Cypress, Agile Delivery, AI-Assisted Development</dd>
+    <dt>Performance &amp; SEO</dt>
+    <dd>Core Web Vitals, Lighthouse, Real-User Monitoring, Technical SEO, Structured Data, GA4, GTM</dd>
+  </dl>
+
   <h2>EDUCATION</h2>
-  <p class="edu"><span>Front-End and Cross-Platform Mobile Development — Information Technology Institute (ITI), Egypt</span><span>Apr 2024 – Oct 2024</span></p>
-  <p class="edu"><span>Bachelor’s Degree in Business — Ain Shams University, Cairo, Egypt</span><span>Sep 2018 – May 2022</span></p>
+  <p class="row edu"><span><b>Front-End and Cross-Platform Mobile Development</b> — Information Technology Institute (ITI), Egypt</span><span class="dates">Apr 2024 – Oct 2024</span></p>
+  <p class="row edu"><span><b>Bachelor’s Degree in Business</b> — Ain Shams University, Cairo, Egypt</span><span class="dates">Sep 2018 – May 2022</span></p>
 
-  <h2>CERTIFICATIONS</h2>
-  <p class="certs">The Complete Node.js Course — MaharaTech (2026) | Database Fundamentals — MaharaTech (2024)</p>
-  <p class="certs">Programming with JavaScript — Meta (2024) | Increase SEO Traffic — Coursera (2024)</p>
-
-  <h2>LANGUAGES &amp; ADDITIONAL INFORMATION</h2>
-  <p class="extra">Languages: Arabic (Native), English (Professional Working Proficiency). Availability: Based in New Cairo, Egypt; open to remote, hybrid, and on-site roles. International delivery across the UAE, China, and the UK. References available upon request.</p>
+  <h2>CERTIFICATIONS &amp; LANGUAGES</h2>
+  <p class="plain">The Complete Node.js Course — MaharaTech (2026) | Database Fundamentals — MaharaTech (2024)<br />Programming with JavaScript — Meta (2024) | Increase SEO Traffic — Coursera (2024)</p>
+  <p class="plain">Arabic (Native), English (Professional Working Proficiency). Open to remote, hybrid, and on-site roles.</p>
 </body>
 </html>
