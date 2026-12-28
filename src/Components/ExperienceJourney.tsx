@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowRight,
   ArrowUpRight,
-  Plane,
   Sparkles,
   Code2,
   Zap,
@@ -46,7 +46,7 @@ const JOURNEY: JourneyStop[] = [
   {
     step: "Chapter 02",
     period: "May 2025 – Sep 2025",
-    city: "Beijing · China",
+    city: "Cairo · On-site",
     company: "DiDi Global",
     role: "Front-End Developer",
     headline: "Helping a global mobility app speak 13 languages smoothly.",
@@ -61,7 +61,7 @@ const JOURNEY: JourneyStop[] = [
     step: "Chapter 03",
     period: "Oct 2025 – Present",
     isCurrent: true,
-    city: "Dubai · UAE",
+    city: "Cairo · Hybrid",
     company: "Gi Properties",
     role: "Full-Stack Developer",
     headline: "Owning the whole engine — from database to property screen.",
@@ -84,8 +84,8 @@ export default function ExperienceJourney() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-5 mb-10">
         <div>
           <p className="kicker">The Journey So Far</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-foreground">
-            3 stops, 3 countries, one clear mission.
+          <h2 className="mt-2 text-balance text-3xl md:text-4xl font-bold text-foreground">
+            3 companies from 3&nbsp;countries, one clear mission.
           </h2>
           <p className="mt-2.5 max-w-xl text-base text-muted leading-relaxed">
             A quick look at where I&apos;ve worked and what changed for the
@@ -131,7 +131,7 @@ export default function ExperienceJourney() {
         </div>
       </div>
 
-      {/* Visual Flight / Route Strip */}
+      {/* Career path strip */}
       <FadeIn>
         <div className="mb-8 rounded-2xl border border-border bg-surface px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
@@ -156,9 +156,9 @@ export default function ExperienceJourney() {
                     <span>{stop.city}</span>
                   </button>
                   {idx < JOURNEY.length - 1 && (
-                    <Plane
+                    <ArrowRight
                       size={14}
-                      className="text-muted/70 shrink-0 rotate-45 hidden sm:inline"
+                      className="text-muted/70 shrink-0 hidden sm:inline"
                     />
                   )}
                 </div>
