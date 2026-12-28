@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const CANONICAL_ORIGIN = "https://mahmoudhussein-sigma.vercel.app";
 const LEGACY_HOST = "my-portofolio-sigma-flame.vercel.app";
+const CV_PATH = "/Mahmoud_Hussein_Senior_Frontend_Developer.pdf";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -30,18 +31,23 @@ const nextConfig: NextConfig = {
       { source: "/projects/11", destination: "/projects/birds-marketing-agency", permanent: true },
       { source: "/projects/12", destination: "/projects/spudy-fries", permanent: true },
       {
+        source: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        destination: CV_PATH,
+        permanent: true,
+      },
+      {
         source: "/Mahmoud-Hussein-CV.pdf",
-        destination: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        destination: CV_PATH,
         permanent: true,
       },
       {
         source: "/Mahmoud%20Hussein%20Abdulhaliem%20\\(1\\).pdf",
-        destination: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        destination: CV_PATH,
         permanent: true,
       },
       {
         source: "/Mahmoud%20Hussein%20Abdulhaliem%20%281%29.pdf",
-        destination: "/mahmoud-hussien-abdulhaliem-fullstack-cv.pdf",
+        destination: CV_PATH,
         permanent: true,
       },
     ];

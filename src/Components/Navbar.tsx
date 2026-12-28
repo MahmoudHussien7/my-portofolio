@@ -7,7 +7,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/router";
 
-const CV_FILENAME = "mahmoud-hussien-abdulhaliem-fullstack-cv.pdf";
+const CV_FILENAME = "Mahmoud_Hussein_Senior_Frontend_Developer.pdf";
 const CV_PATH = `/${CV_FILENAME}`;
 
 const navLinks = [
