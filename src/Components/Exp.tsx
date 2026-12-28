@@ -11,7 +11,7 @@ const experienceData = [
   {
     title: "Full-Stack Developer",
     company: "Gi Properties",
-    location: "Dubai, UAE",
+    location: "Cairo, Egypt (Hybrid)",
     period: "Oct 2025 - Present",
     type: "Full-time",
     achievements: [
@@ -27,7 +27,7 @@ const experienceData = [
   {
     title: "Front-End Developer",
     company: "DiDi Global",
-    location: "Beijing, China",
+    location: "Cairo, Egypt (On-site)",
     period: "May 2025 - Sep 2025",
     type: "Full-time",
     achievements: [

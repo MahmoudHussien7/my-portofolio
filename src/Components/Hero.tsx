@@ -63,7 +63,7 @@ const Hero: React.FC = () => {
               <p className="mt-0.5 text-sm font-medium text-muted flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-primary font-semibold">Now</span>
                 <span>·</span>
-                <span>Gi Properties, Dubai</span>
+                <span>Gi Properties</span>
                 <span className="hidden sm:inline">·</span>
                 <span className="inline-flex items-center gap-1">
                   <MapPin size={13} className="text-secondary" /> Cairo, Egypt
