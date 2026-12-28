@@ -84,8 +84,8 @@ export default function ExperienceJourney() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-5 mb-10">
         <div>
           <p className="kicker">The Journey So Far</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-foreground">
-            3 companies from 3 countries, one clear mission.
+          <h2 className="mt-2 text-balance text-3xl md:text-4xl font-bold text-foreground">
+            3 companies from 3&nbsp;countries, one clear mission.
           </h2>
           <p className="mt-2.5 max-w-xl text-base text-muted leading-relaxed">
             A quick look at where I&apos;ve worked and what changed for the
