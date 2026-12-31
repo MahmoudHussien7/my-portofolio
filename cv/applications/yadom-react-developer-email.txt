@@ -1,0 +1,22 @@
+To: yadom.admin@gmail.com
+Subject: React Developer
+
+Hello Yadom team,
+
+I am applying for the Front-End Developer role. I build React and Next.js interfaces in TypeScript, including the internal CMS dashboard at Gi Properties, where teams manage articles, listings, communities, developers, media, and recruitment from one place.
+
+The role matches the work I already do: reusable components, REST API integration, Redux Toolkit, and Git-based delivery. I also localized DiDi interfaces for 13 countries, and Arabic is my native language.
+
+CV attached. Work links:
+Portfolio: https://mahmoudhussein-sigma.vercel.app
+Gi Properties: https://giproperties.ae
+Hiralyze dashboard: https://hiralyze.vercel.app/
+Careers Portal dashboard: https://careers-portal-red.vercel.app/dashboard/careers
+GitHub: https://github.com/MahmoudHussien7
+LinkedIn: https://www.linkedin.com/in/mahmoud-hussien-abdulhaliem
+
+I live in New Cairo and can work on-site in El Shorouk City.
+
+Mahmoud Hussein Abdulhaliem
++20 102 637 6434
+mahmoudhu37@gmail.com

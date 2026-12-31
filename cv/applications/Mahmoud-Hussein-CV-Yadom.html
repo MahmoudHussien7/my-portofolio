@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mahmoud Hussein Abdulhaliem - Front-End Developer</title>
+  <!--
+    Tailored for Yadom Front-End Developer (React dashboard), El Shorouk City.
+    Facts follow cv/resume.html. Do not add Figma, Zustand, or a 3-year React claim.
+
+    Rebuild the PDF from this folder:
+    msedge --headless --disable-gpu --no-pdf-header-footer \
+      --print-to-pdf=Mahmoud-Hussein-CV-Yadom.pdf \
+      "file://$PWD/Mahmoud-Hussein-CV-Yadom.html"
+  -->
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 400;
+      src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 700;
+      src: url("../fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm 14mm 9mm;
+    }
+
+    :root {
+      --ink: #1b1f24;
+      --muted: #4d5661;
+      --accent: #1e4d8c;
+      --rule: #c9d3e0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.34;
+      font-variant-ligatures: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+
+    b { font-weight: 600; }
+
+    header {
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    h1 {
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.12;
+    }
+
+    .role {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact {
+      margin-top: 2px;
+      font-size: 8.9pt;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 11px 0 4px;
+      padding-bottom: 1px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 9.2pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      line-height: 1.25;
+      color: var(--accent);
+    }
+
+    .entry { break-inside: avoid; }
+
+    .entry + .entry { margin-top: 6px; }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    h3, .name {
+      font-size: 9.8pt;
+      font-weight: 700;
+    }
+
+    .dates, .link {
+      font-size: 8.9pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .org, .stack { color: var(--muted); }
+
+    .org b {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    ul {
+      margin-top: 2px;
+      padding-left: 12px;
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 1.5px;
+      text-indent: -12px;
+    }
+
+    li::before {
+      content: "•";
+      display: inline-block;
+      width: 12px;
+      text-indent: 0;
+      color: var(--accent);
+    }
+
+    .projects .entry + .entry { margin-top: 4px; }
+
+    .skills p + p { margin-top: 1px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mahmoud Hussein Abdulhaliem</h1>
+    <p class="role">Front-End Developer — React, TypeScript, Dashboards</p>
+    <p class="contact">New Cairo, Egypt | +20 102 637 6434 | <a href="mailto:mahmoudhu37@gmail.com">mahmoudhu37@gmail.com</a> | Portfolio: <a href="https://mahmoudhussein-sigma.vercel.app">mahmoudhussein-sigma.vercel.app</a></p>
+    <p class="contact">LinkedIn: <a href="https://www.linkedin.com/in/mahmoud-hussien-abdulhaliem">linkedin.com/in/mahmoud-hussien-abdulhaliem</a> | GitHub: <a href="https://github.com/MahmoudHussien7">github.com/MahmoudHussien7</a></p>
+  </header>
+
+  <section>
+    <h2>PROFESSIONAL SUMMARY</h2>
+    <p>Front-end developer working in React, Next.js, and TypeScript. Built the internal CMS dashboard at Gi Properties, reusable listing and community components, and REST API integrations. Localized DiDi interfaces for 13 countries. Native Arabic speaker, based in New Cairo and available for on-site work in El Shorouk City.</p>
+  </section>
+
+  <section>
+    <h2>WORK EXPERIENCE</h2>
+
+    <div class="entry">
+      <div class="row">
+        <h3>Full-Stack Developer</h3>
+        <span class="dates">Oct 2025 – Present</span>
+      </div>
+      <p class="org"><b>Gi Properties</b> (HQ: Dubai, UAE) | Cairo, Egypt (Hybrid) | Full-time</p>
+      <ul>
+        <li>Built an internal CMS dashboard so SEO and content teams manage articles, listings, communities, developers, media, and recruitment without an engineering deploy.</li>
+        <li>Created reusable React and TypeScript components for listing, community, and developer pages, enforced with TypeScript strict mode, ESLint, and code review.</li>
+        <li>Integrated Node.js and Express REST APIs on PostgreSQL for search and detail views across 3,100+ off-plan projects and 300+ communities.</li>
+        <li>Led the migration of giproperties.ae from EJS to Next.js and TypeScript, improving Core Web Vitals (LCP/INP) by 40%.</li>
+        <li>Own the site and CMS frontends: 190+ merged pull requests in 2026, with unit tests on the CMS and site.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <h3>Frontend Developer</h3>
+        <span class="dates">May 2025 – Sep 2025</span>
+      </div>
+      <p class="org"><b>DiDi Global</b> (HQ: Beijing, China) | Cairo, Egypt (On-site) | Full-time</p>
+      <ul>
+        <li>Built responsive Next.js and TypeScript interfaces for a global mobility product released in 13 countries.</li>
+        <li>Added multi-language support for those countries with React Intl and i18next, reducing locale-related deployment errors.</li>
+        <li>Reviewed and fixed shared components for Tailwind CSS v4, and configured GTM tags and triggers for site analytics.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <h3>Web Developer</h3>
+        <span class="dates">Sep 2024 – Feb 2025</span>
+      </div>
+      <p class="org"><b>OVZA LTD</b> | United Kingdom (Remote) | Contract</p>
+      <ul>
+        <li>Built responsive pages with HTML5, CSS3, and JavaScript, and connected third-party REST APIs.</li>
+        <li>Reduced error rates by 30% over six months through Git code review, debugging, and cross-browser testing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="projects">
+    <h2>SELECTED DASHBOARD AND REACT WORK</h2>
+
+    <div class="entry">
+      <div class="row">
+        <p><b class="name">Gi Properties CMS</b> <span class="stack">| Next.js, TypeScript, Redux Toolkit, TanStack Query, React Hook Form, Zod, Radix UI</span></p>
+        <span class="link">Internal tool</span>
+      </div>
+      <p>One dashboard for articles, listings, communities, developers, and media, plus recruitment: job postings, candidate pipeline, CV inbox, screening forms, and hiring analytics.</p>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <p><b class="name">Hiralyze</b> <span class="stack">| React, REST APIs, authentication</span></p>
+        <a class="link" href="https://hiralyze.vercel.app/">hiralyze.vercel.app</a>
+      </div>
+      <p>HR recruitment CRM dashboard for candidates, hiring pipelines, login, and account management.</p>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <p><b class="name">Careers Portal</b> <span class="stack">| React, authenticated admin dashboard</span></p>
+        <a class="link" href="https://careers-portal-red.vercel.app/dashboard/careers">careers-portal-red.vercel.app</a>
+      </div>
+      <p>Admin dashboard for job listings, applications, and hiring workflows behind a secure login.</p>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <p><b class="name">BellaStore</b> <span class="stack">| React, Redux Toolkit, Firebase, Tailwind CSS</span></p>
+        <a class="link" href="https://bellastore.vercel.app">bellastore.vercel.app</a>
+      </div>
+      <p>ITI graduation project by a team of five. My part: Firebase authentication, cart state, product pages, and customer profiles.</p>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>TECHNICAL SKILLS</h2>
+    <p><b>Languages:</b> TypeScript, JavaScript (ES6+), HTML5, CSS3, SQL</p>
+    <p><b>Frontend:</b> React, Next.js (SSR, SSG, Server Components), Redux Toolkit, TanStack Query, Tailwind CSS, Sass, Radix UI, React Hook Form, Zod, i18next, React Intl</p>
+    <p><b>APIs &amp; delivery:</b> REST APIs, Node.js, Express.js, Authentication, Git, GitHub, ESLint, unit tests, Vercel</p>
+    <p><b>Also:</b> PostgreSQL, MongoDB (Mongoose), Firebase, Core Web Vitals, GA4, GTM</p>
+  </section>
+
+  <section>
+    <h2>EDUCATION &amp; CERTIFICATIONS</h2>
+    <div class="row">
+      <p><b>Front-End and Cross-Platform Mobile Development</b>, Information Technology Institute (ITI), Egypt</p>
+      <span class="dates">Apr 2024 – Oct 2024</span>
+    </div>
+    <div class="row">
+      <p><b>Bachelor's Degree in Business</b>, Ain Shams University, Cairo, Egypt</p>
+      <span class="dates">Sep 2018 – May 2022</span>
+    </div>
+    <p><b>Certifications:</b> The Complete Node.js Course, MaharaTech (2026) | Database Fundamentals, MaharaTech (2024) | Programming with JavaScript, Meta (2024)</p>
+  </section>
+
+  <section>
+    <h2>LANGUAGES &amp; AVAILABILITY</h2>
+    <p>Arabic (Native), English (Professional Working Proficiency). Based in New Cairo. Available for on-site work in El Shorouk City, and for hybrid or remote roles.</p>
+  </section>
+</body>
+</html>
